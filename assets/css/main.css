@@ -3223,3 +3223,269 @@ nav ul li a:hover {
 #opciones, #beneficios, #demo, #dinamica, #implementos, #testimonios {
 	margin-left: 20px;
 }
+
+/* =========================================================
+   AJUSTES RESPONSIVE PERSONALIZADOS
+   Se agregan al final para prevalecer sobre los estilos previos.
+   ========================================================= */
+
+/* Reglas generales */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+}
+
+img,
+iframe,
+video {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+#header .image.avatar {
+    max-width: 100%;
+    height: auto;
+}
+
+#cajalogo .logo {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Menú de navegación en pantallas grandes */
+#opciones {
+    position: fixed;
+    top: 0;
+    left: 20%;
+    width: 80%;
+    max-width: 80%;
+    height: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+#opciones ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+#opciones ul li {
+    display: block;
+}
+
+#opciones ul li a {
+    display: block;
+    font-size: clamp(0.85rem, 1.15vw, 1.15rem);
+    line-height: 1.5;
+    padding: 0.15rem 0;
+}
+
+/* Evita que los videos excedan el ancho disponible */
+.videos {
+    display: block;
+    width: 100%;
+}
+
+.video-izq,
+.video-der,
+.videos iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
+
+#main > section {
+    min-width: 0;
+}
+
+#main li {
+    overflow-wrap: anywhere;
+}
+
+/* Notebook y pantallas medianas */
+@media screen and (max-width: 1280px) {
+    #opciones {
+        left: 30%;
+        width: 70%;
+        max-width: 70%;
+    }
+
+    #opciones ul {
+        gap: 0.2rem 0.65rem;
+    }
+
+    #opciones ul li a {
+        font-size: clamp(0.78rem, 1vw, 1rem);
+    }
+}
+
+/* Tablets: encabezado arriba y contenido debajo */
+@media screen and (max-width: 980px) {
+    #header {
+        width: 100%;
+        min-height: 0;
+        padding: 3rem 2rem;
+        text-align: center;
+    }
+
+    #header > * {
+        width: 100%;
+    }
+
+    #header > .inner {
+        margin-bottom: 1.5rem;
+    }
+
+    #header .image.avatar {
+        width: min(12em, 65vw);
+    }
+
+    #cajalogo {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    #main {
+        width: 100%;
+        margin: 0;
+        padding: 1.5rem 2rem 3rem;
+    }
+
+    #opciones {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        margin: 0 0 1.5rem;
+        padding: 0.6rem;
+    }
+
+    #opciones ul {
+        justify-content: center;
+        gap: 0.35rem 1rem;
+    }
+
+    #opciones ul li a {
+        font-size: 1rem;
+    }
+
+    #main > section,
+    #opciones,
+    #beneficios,
+    #demo,
+    #dinamica,
+    #implementos,
+    #testimonios {
+        margin-left: 0;
+    }
+
+    .contacto {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 1rem;
+    }
+}
+
+/* Celulares */
+@media screen and (max-width: 600px) {
+    body,
+    input,
+    select,
+    textarea {
+        font-size: 12pt;
+    }
+
+    #header {
+        padding: 2rem 1.1rem;
+    }
+
+    #header h1 {
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
+
+    #header h1 br {
+        display: none;
+    }
+
+    #main {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    #opciones ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    #opciones ul li {
+        width: 100%;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    #opciones ul li:first-child {
+        border-top: 0;
+    }
+
+    #opciones ul li a {
+        padding: 0.45rem 0.25rem;
+        font-size: 1rem;
+    }
+
+    #main > section {
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .contacto {
+        gap: 0.25rem;
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+
+    .contacto img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .videos iframe {
+        width: 100%;
+    }
+}
+
+/* Celulares muy angostos */
+@media screen and (max-width: 360px) {
+    #header,
+    #main {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    #header h1 {
+        font-size: 1.05rem;
+    }
+
+    .contacto {
+        font-size: 0.8rem;
+    }
+}
